@@ -89,3 +89,7 @@ td .actions { display: flex; gap: 6px; flex-wrap: wrap; }
   .card { padding: 12px; }
   th, td { padding: 8px 6px; font-size: 14px; }
 }
+/* صفوف الفلاتر: العناصر جنب بعض بدل ما تاخذ السطر كامل */
+.inline input:not(.grow):not([type=checkbox]), .inline select { width: auto; }
+.inline label { display: flex; align-items: center; gap: 6px; margin: 0; }
+.inline input[type=checkbox] { width: auto; }

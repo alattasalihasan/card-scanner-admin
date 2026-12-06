@@ -53,7 +53,8 @@ export const fmtDateTime = (ts) => ts ? new Date(ts).toLocaleString("ar-SA-u-ca-
 export function showPhone(p) {
   if (!p) return "";
   const s = String(p);
-  return /^9665\d{8}$/.test(s) ? "0" + s.slice(3) : (/^\d+$/.test(s) ? "+" + s : s);
+  if (/^9665\d{8}$/.test(s)) return "0" + s.slice(3);
+  return /^[1-9]\d{7,}$/.test(s) ? "+" + s : s; // دولي بدون + ← نضيفها، والمحلي (يبدأ بـ 0) كما هو
 }
 
 /** نافذة. ترجع عنصر النافذة؛ close() يقفلها */
